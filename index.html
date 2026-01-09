@@ -1,0 +1,1674 @@
+```html
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>מבוא למערכות מידע וניהול נתונים | אתר הקורס</title>
+  <meta name="description" content="אתר קורס מקצועי בעברית: מבוא למערכות מידע וניהול נתונים. סילבוס, מגמות עדכניות, משאבים, תרגילים, FAQ ועוד." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- React (CDN) -->
+  <script defer src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script defer src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script defer src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root{
+      --bg: #070b14;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --muted2: rgba(255,255,255,.55);
+      --line: rgba(255,255,255,.14);
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+
+      --a1: #7c3aed; /* purple */
+      --a2: #06b6d4; /* cyan */
+      --a3: #22c55e; /* green */
+      --a4: #f59e0b; /* amber */
+      --a5: #ef4444; /* red */
+    }
+
+    [data-theme="light"]{
+      --bg: #f7f8fb;
+      --card: rgba(0,0,0,.04);
+      --card2: rgba(0,0,0,.06);
+      --text: rgba(0,0,0,.88);
+      --muted: rgba(0,0,0,.64);
+      --muted2: rgba(0,0,0,.52);
+      --line: rgba(0,0,0,.12);
+      --shadow: 0 18px 60px rgba(0,0,0,.12);
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: "Heebo", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 80% -10%, rgba(124,58,237,.35), transparent 60%),
+        radial-gradient(900px 600px at 10% 0%, rgba(6,182,212,.35), transparent 55%),
+        radial-gradient(800px 600px at 50% 100%, rgba(34,197,94,.20), transparent 60%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    button, input, textarea, select{ font-family: inherit; }
+
+    /* Layout */
+    .container{
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+      padding: 22px 0 64px;
+    }
+
+    /* Top Nav */
+    .nav{
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      margin: 14px auto 0;
+      width: min(1180px, 92vw);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+    }
+
+    [data-theme="light"] .nav{
+      background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.55));
+    }
+
+    .brand{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      padding-inline: 10px;
+      min-width: 250px;
+    }
+    .logo{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 45%),
+                  linear-gradient(135deg, rgba(124,58,237,.95), rgba(6,182,212,.85), rgba(34,197,94,.75));
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-30%;
+      background: conic-gradient(from 90deg, rgba(255,255,255,.0), rgba(255,255,255,.40), rgba(255,255,255,.0));
+      animation: spin 8s linear infinite;
+      opacity:.45;
+    }
+    @keyframes spin { to { transform: rotate(1turn); } }
+
+    .brand h1{
+      font-size: 14px;
+      line-height: 1.15;
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+    .brand .sub{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .navlinks{
+      display:flex;
+      align-items:center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0 6px;
+    }
+    .chip{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.10);
+      color: var(--text);
+      border-color: rgba(255,255,255,.22);
+    }
+    .chip.active{
+      background: linear-gradient(135deg, rgba(124,58,237,.26), rgba(6,182,212,.20));
+      color: var(--text);
+      border-color: rgba(124,58,237,.35);
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      padding-inline: 10px;
+      min-width: 250px;
+      justify-content: flex-end;
+    }
+    .btn{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.10);
+      border-color: rgba(255,255,255,.22);
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+    }
+    .btn.primary{
+      border-color: rgba(6,182,212,.45);
+      background: linear-gradient(135deg, rgba(6,182,212,.25), rgba(124,58,237,.20));
+    }
+    .btn.ghost{
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .kbd{
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+    }
+
+    /* Hero */
+    .hero{
+      margin-top: 16px;
+      border-radius: calc(var(--radius) + 10px);
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(900px 420px at 85% 0%, rgba(6,182,212,.22), transparent 65%),
+        radial-gradient(900px 480px at 10% 20%, rgba(124,58,237,.22), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    [data-theme="light"] .hero{
+      background:
+        radial-gradient(900px 420px at 85% 0%, rgba(6,182,212,.22), transparent 65%),
+        radial-gradient(900px 480px at 10% 20%, rgba(124,58,237,.20), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.55));
+    }
+    .heroInner{
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 18px;
+      padding: 34px 34px 26px;
+      align-items: center;
+    }
+    @media (max-width: 980px){
+      .heroInner{ grid-template-columns: 1fr; }
+      .brand, .actions{ min-width: auto; }
+      .nav{ border-radius: 22px; }
+    }
+    .headline{
+      margin: 0;
+      font-size: clamp(24px, 2.7vw, 40px);
+      line-height: 1.1;
+      letter-spacing: .2px;
+      font-weight: 900;
+    }
+    .lead{
+      margin: 12px 0 0;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+    .heroBadges{
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    .dot{
+      width: 10px; height: 10px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--a2), var(--a1));
+      box-shadow: 0 0 0 6px rgba(6,182,212,.12);
+    }
+
+    .heroPanel{
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      padding: 18px;
+      position: relative;
+      overflow:hidden;
+    }
+    .heroPanel:before{
+      content:"";
+      position:absolute; inset:-30%;
+      background: radial-gradient(circle at 30% 30%, rgba(6,182,212,.16), transparent 55%),
+                  radial-gradient(circle at 70% 40%, rgba(124,58,237,.14), transparent 60%),
+                  radial-gradient(circle at 40% 80%, rgba(34,197,94,.12), transparent 55%);
+      transform: rotate(8deg);
+      pointer-events:none;
+    }
+    .panelContent{ position: relative; }
+    .miniTitle{
+      margin:0;
+      font-size: 13px;
+      letter-spacing: .2px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .statGrid{
+      margin-top: 12px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .stat{
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.12);
+      padding: 12px 12px;
+    }
+    [data-theme="light"] .stat{ background: rgba(255,255,255,.65); }
+    .stat .k{
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .stat .v{
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+
+    .progressWrap{
+      margin-top: 12px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      padding: 12px;
+      background: rgba(0,0,0,.12);
+    }
+    [data-theme="light"] .progressWrap{ background: rgba(255,255,255,.65); }
+    .progressLabel{
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .bar{
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .bar > div{
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(6,182,212,.95), rgba(124,58,237,.95), rgba(34,197,94,.85));
+      transition: width 900ms ease;
+    }
+
+    /* Sections */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    [data-theme="light"] .card{
+      background: rgba(255,255,255,.72);
+    }
+    .cardHeader{
+      padding: 18px 18px 0;
+      display:flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cardHeader h2{
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+    .cardHeader p{
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.7;
+      max-width: 65ch;
+    }
+    .cardBody{
+      padding: 14px 18px 18px;
+    }
+
+    .list{
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display:grid;
+      gap: 10px;
+    }
+    .item{
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.12);
+      border-radius: 18px;
+      padding: 12px 12px;
+      display:flex;
+      align-items:flex-start;
+      gap: 10px;
+    }
+    [data-theme="light"] .item{ background: rgba(255,255,255,.65); }
+    .ico{
+      width: 36px; height: 36px;
+      border-radius: 14px;
+      display:grid;
+      place-items:center;
+      border: 1px solid rgba(255,255,255,.16);
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), rgba(255,255,255,.06));
+      flex: 0 0 auto;
+    }
+    .ico svg{ opacity: .95; }
+    .itemTitle{
+      font-weight: 900;
+      font-size: 13.5px;
+      margin: 0;
+    }
+    .itemText{
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12.8px;
+      line-height: 1.7;
+    }
+
+    /* Tabs */
+    .tabs{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 0;
+    }
+
+    /* Timeline */
+    .timeline{
+      margin-top: 6px;
+      display:grid;
+      gap: 10px;
+    }
+    .week{
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.12);
+      border-radius: 18px;
+      padding: 12px;
+      display:grid;
+      gap: 6px;
+    }
+    [data-theme="light"] .week{ background: rgba(255,255,255,.65); }
+    .weekTop{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .weekTop .w{
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .pill{
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255,255,255,.06);
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+    }
+    .pill .pDot{
+      width: 8px; height: 8px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      box-shadow: 0 0 0 6px rgba(124,58,237,.10);
+    }
+    .week ul{
+      margin: 0;
+      padding: 0 18px 0 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 12.8px;
+    }
+
+    /* Accordion */
+    .acc{
+      display:grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .accItem{
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow:hidden;
+      background: rgba(0,0,0,.12);
+    }
+    [data-theme="light"] .accItem{ background: rgba(255,255,255,.65); }
+    .accBtn{
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: start;
+      padding: 12px 12px;
+      cursor: pointer;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 900;
+    }
+    .accBtn span{
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .accPanel{
+      padding: 0 12px 12px;
+      color: var(--muted);
+      font-size: 12.8px;
+      line-height: 1.75;
+    }
+
+    /* Footer */
+    .footer{
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    [data-theme="light"] .footer{ background: rgba(255,255,255,.72); }
+    .footer .small{
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    .linkRow{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+    .link{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .link:hover{
+      background: rgba(255,255,255,.10);
+      color: var(--text);
+      border-color: rgba(255,255,255,.22);
+    }
+
+    /* Utilities */
+    .muted{ color: var(--muted); }
+    .srOnly{
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+      overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 200;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.55);
+      color: var(--text);
+      padding: 12px 12px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: min(420px, 92vw);
+      transform: translateY(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    [data-theme="light"] .toast{ background: rgba(255,255,255,.75); }
+    .toast.show{
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .toastTitle{
+      font-weight: 900;
+      font-size: 13px;
+      margin: 0;
+    }
+    .toastText{
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+  <div id="root"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <p class="toastTitle" id="toastTitle">הודעה</p>
+    <p class="toastText" id="toastText"></p>
+  </div>
+
+  <script type="text/babel">
+    const { useEffect, useMemo, useRef, useState } = React;
+
+    // --------- Helpers ----------
+    function cx(...parts){ return parts.filter(Boolean).join(" "); }
+
+    function useLocalStorage(key, initialValue){
+      const [value, setValue] = useState(() => {
+        try{
+          const stored = localStorage.getItem(key);
+          return stored ? JSON.parse(stored) : initialValue;
+        }catch(e){
+          return initialValue;
+        }
+      });
+      useEffect(() => {
+        try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+      }, [key, value]);
+      return [value, setValue];
+    }
+
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    function toast(title, text){
+      const box = document.getElementById("toast");
+      const t = document.getElementById("toastTitle");
+      const p = document.getElementById("toastText");
+      t.textContent = title;
+      p.textContent = text;
+      box.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+    }
+
+    // --------- SVG Icons ----------
+    const Icon = {
+      Spark: ({size=18}) => (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2l1.2 5.3L18 9l-4.8 1.7L12 16l-1.2-5.3L6 9l4.8-1.7L12 2Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
+          <path d="M20 14l.6 2.7L23 18l-2.4.8L20 22l-.6-3.2L17 18l2.4-1.3L20 14Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" opacity=".8"/>
+        </svg>
+      ),
+      Data: ({size=18}) => (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <ellipse cx="12" cy="6" rx="8" ry="3.2" stroke="currentColor" strokeWidth="1.8"/>
+          <path d="M4 6v6c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V6" stroke="currentColor" strokeWidth="1.8"/>
+          <path d="M4 12v6c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-6" stroke="currentColor" strokeWidth="1.8" opacity=".85"/>
+        </svg>
+      ),
+      Shield: ({size=18}) => (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2l8 4v6c0 5-3.3 9.4-8 10-4.7-.6-8-5-8-10V6l8-4Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
+          <path d="M9.2 12.2l1.8 1.8 3.8-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      ),
+      Cloud: ({size=18}) => (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 18h11a4 4 0 0 0 .7-7.9A6 6 0 0 0 7.4 8.2 4.2 4.2 0 0 0 7 18Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
+        </svg>
+      ),
+      Bolt: ({size=18}) => (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
+        </svg>
+      ),
+      Book: ({size=18}) => (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 3h12v16H7.5A2.5 2.5 0 0 0 5 21V4.8A1.8 1.8 0 0 1 6.8 3Z" stroke="currentColor" strokeWidth="1.8"/>
+          <path d="M8 7h8M8 11h8M8 15h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" opacity=".85"/>
+        </svg>
+      ),
+      Search: ({size=18}) => (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" strokeWidth="1.8"/>
+          <path d="M16.2 16.2 21 21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+        </svg>
+      ),
+      Moon: ({size=18}) => (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21 14.2A8.5 8.5 0 0 1 9.8 3 7 7 0 1 0 21 14.2Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
+        </svg>
+      ),
+      Sun: ({size=18}) => (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z" stroke="currentColor" strokeWidth="1.8"/>
+          <path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+        </svg>
+      ),
+      Mail: ({size=18}) => (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 6h16v12H4V6Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
+          <path d="M4 7l8 6 8-6" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
+        </svg>
+      ),
+    };
+
+    // --------- Components ----------
+    function Nav({active, setActive, theme, toggleTheme}){
+      const links = [
+        {id:"home", label:"בית"},
+        {id:"overview", label:"סקירה"},
+        {id:"trends", label:"מגמות"},
+        {id:"syllabus", label:"סילבוס"},
+        {id:"assignments", label:"תרגילים"},
+        {id:"resources", label:"משאבים"},
+        {id:"faq", label:"שאלות נפוצות"},
+        {id:"contact", label:"יצירת קשר"},
+      ];
+
+      return (
+        <div className="nav" role="navigation" aria-label="ניווט ראשי">
+          <div className="brand">
+            <div className="logo" aria-hidden="true"></div>
+            <div>
+              <h1>מבוא למערכות מידע<br/><span className="sub">וניהול נתונים — אתר הקורס</span></h1>
+            </div>
+          </div>
+
+          <div className="navlinks">
+            {links.map(x => (
+              <div
+                key={x.id}
+                className={cx("chip", active===x.id && "active")}
+                onClick={() => { setActive(x.id); scrollToId(x.id); }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e)=>{ if(e.key==="Enter"||e.key===" "){ setActive(x.id); scrollToId(x.id);} }}
+                aria-current={active===x.id ? "page" : undefined}
+              >
+                {x.label}
+              </div>
+            ))}
+          </div>
+
+          <div className="actions">
+            <button className="btn ghost" onClick={toggleTheme} aria-label="החלף מצב תצוגה">
+              {theme==="dark" ? <Icon.Sun/> : <Icon.Moon/>}
+              {theme==="dark" ? "בהיר" : "כהה"}
+            </button>
+            <button className="btn primary" onClick={() => { toast("טיפ", "לחצי / לחץ Ctrl+K כדי לפתוח חיפוש מהיר באתר."); }}>
+              <Icon.Search/>
+              חיפוש
+              <span className="kbd">Ctrl K</span>
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    function SectionTitle({title, desc, rightTag}){
+      return (
+        <div className="cardHeader">
+          <div>
+            <h2>{title}</h2>
+            {desc ? <p>{desc}</p> : null}
+          </div>
+          {rightTag ? <div className="pill"><span className="pDot"></span>{rightTag}</div> : null}
+        </div>
+      );
+    }
+
+    function ListItem({icon, title, text}){
+      const Ico = icon;
+      return (
+        <li className="item">
+          <div className="ico" aria-hidden="true"><Ico/></div>
+          <div>
+            <p className="itemTitle">{title}</p>
+            <p className="itemText">{text}</p>
+          </div>
+        </li>
+      );
+    }
+
+    function Tabs({tabs, value, onChange}){
+      return (
+        <div className="tabs" role="tablist" aria-label="לשוניות">
+          {tabs.map(t => (
+            <button
+              key={t.value}
+              className={cx("chip", value===t.value && "active")}
+              onClick={() => onChange(t.value)}
+              role="tab"
+              aria-selected={value===t.value}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      );
+    }
+
+    function Accordion({items}){
+      const [open, setOpen] = useState(items[0]?.id ?? null);
+
+      return (
+        <div className="acc">
+          {items.map(it => {
+            const isOpen = open === it.id;
+            return (
+              <div className="accItem" key={it.id}>
+                <button className="accBtn" onClick={() => setOpen(isOpen ? null : it.id)} aria-expanded={isOpen}>
+                  <div>{it.q}</div>
+                  <span>{isOpen ? "סגור" : "פתח"}</span>
+                </button>
+                {isOpen ? <div className="accPanel">{it.a}</div> : null}
+              </div>
+            );
+          })}
+        </div>
+      );
+    }
+
+    function QuickSearchModal({open, onClose, query, setQuery, results, onPick}){
+      const inputRef = useRef(null);
+
+      useEffect(() => {
+        if(open){
+          setTimeout(() => inputRef.current?.focus(), 50);
+        }
+      }, [open]);
+
+      if(!open) return null;
+
+      return (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="חיפוש מהיר"
+          style={{
+            position:"fixed",
+            inset:0,
+            zIndex: 300,
+            background:"rgba(0,0,0,.45)",
+            backdropFilter:"blur(10px)",
+            WebkitBackdropFilter:"blur(10px)",
+            display:"grid",
+            placeItems:"center",
+            padding:"18px"
+          }}
+          onMouseDown={(e)=>{ if(e.target === e.currentTarget) onClose(); }}
+        >
+          <div className="card" style={{width:"min(760px, 96vw)"}}>
+            <div className="cardHeader" style={{paddingBottom: "12px"}}>
+              <div>
+                <h2 style={{margin:0}}>חיפוש מהיר באתר</h2>
+                <p style={{marginTop:"8px"}}>הקלידי מונח (למשל: "Lakehouse", "GDPR", "ETL", "NoSQL") ותקבלי קיצורי דרך לתוכן הרלוונטי.</p>
+              </div>
+              <button className="btn ghost" onClick={onClose}>סגור</button>
+            </div>
+
+            <div className="cardBody" style={{paddingTop:0}}>
+              <div style={{display:"grid", gap:"10px"}}>
+                <label className="srOnly" htmlFor="q">חיפוש</label>
+                <input
+                  ref={inputRef}
+                  id="q"
+                  value={query}
+                  onChange={(e)=>setQuery(e.target.value)}
+                  placeholder='לדוגמה: "Data Governance" או "Vector DB"'
+                  style={{
+                    width:"100%",
+                    padding:"12px 14px",
+                    borderRadius:"16px",
+                    border:"1px solid var(--line)",
+                    background:"rgba(255,255,255,.06)",
+                    color:"var(--text)",
+                    outline:"none",
+                    fontWeight:800
+                  }}
+                />
+                <div className="list" style={{gap:"8px"}}>
+                  {results.length === 0 ? (
+                    <div className="item" style={{justifyContent:"space-between"}}>
+                      <div className="muted" style={{fontWeight:800}}>אין תוצאות עדיין… נסי/ה מונח אחר.</div>
+                      <div className="pill"><span className="pDot"></span>טיפ: Ctrl+K</div>
+                    </div>
+                  ) : results.slice(0, 8).map(r => (
+                    <button
+                      key={r.id}
+                      className="item"
+                      style={{cursor:"pointer", textAlign:"start", width:"100%"}}
+                      onClick={() => onPick(r)}
+                    >
+                      <div className="ico" aria-hidden="true"><Icon.Search/></div>
+                      <div style={{flex:1}}>
+                        <p className="itemTitle" style={{margin:0}}>{r.title}</p>
+                        <p className="itemText" style={{margin: "6px 0 0"}}>{r.snippet}</p>
+                      </div>
+                      <span className="pill" style={{marginInlineStart:"10px"}}><span className="pDot"></span>{r.sectionLabel}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="muted" style={{fontSize:"12px", fontWeight:800}}>
+                  מקש Esc לסגירה · Enter לבחירה · תוצאות נפתחות בחלק הרלוונטי
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --------- App ----------
+    function App(){
+      const [theme, setTheme] = useLocalStorage("mis-course-theme", "dark");
+      const [active, setActive] = useState("home");
+
+      const [tab, setTab] = useState("concepts");
+      const [searchOpen, setSearchOpen] = useState(false);
+      const [q, setQ] = useState("");
+
+      // Set theme attribute on body
+      useEffect(() => {
+        document.body.setAttribute("data-theme", theme);
+      }, [theme]);
+
+      // Animate progress bar
+      useEffect(() => {
+        const bar = document.querySelector(".bar > div");
+        if(bar){
+          requestAnimationFrame(() => { bar.style.width = "78%"; });
+        }
+      }, []);
+
+      // Keyboard shortcuts
+      useEffect(() => {
+        const onKey = (e) => {
+          const isK = (e.key.toLowerCase() === "k");
+          if((e.ctrlKey || e.metaKey) && isK){
+            e.preventDefault();
+            setSearchOpen(true);
+          }
+          if(e.key === "Escape"){
+            setSearchOpen(false);
+          }
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+      }, []);
+
+      // Active section observer
+      useEffect(() => {
+        const ids = ["home","overview","trends","syllabus","assignments","resources","faq","contact"];
+        const els = ids.map(id => document.getElementById(id)).filter(Boolean);
+        const obs = new IntersectionObserver((entries)=>{
+          const vis = entries.filter(en => en.isIntersecting).sort((a,b)=> b.intersectionRatio - a.intersectionRatio)[0];
+          if(vis?.target?.id){
+            setActive(vis.target.id);
+          }
+        }, {rootMargin: "-40% 0px -55% 0px", threshold: [0, .2, .35, .5, .7, 1]});
+        els.forEach(el => obs.observe(el));
+        return () => obs.disconnect();
+      }, []);
+
+      const toggleTheme = () => setTheme(t => t === "dark" ? "light" : "dark");
+
+      const courseMeta = useMemo(() => ([
+        {k:"קהל יעד", v:"סטודנטים/ות וניהול, מערכות מידע, דאטה"},
+        {k:"תוצרים", v:"תרגילים, מיני-פרויקט, בחינה/הגשה"},
+        {k:"כלים", v:"SQL · מודלים · BI · Governance"},
+        {k:"מיקוד", v:"חשיבה מערכתית + נתונים בקנה מידה"},
+      ]), []);
+
+      const outcomes = useMemo(() => ([
+        {icon: Icon.Spark, title:"חשיבה מערכתית", text:"להבין מערכות מידע כשרשרת ערך: איסוף → עיבוד → אחסון → ניתוח → החלטה."},
+        {icon: Icon.Data, title:"מודלים וארכיטקטורות", text:"להבדיל בין OLTP/OLAP, מחסן נתונים, Lake/Lakehouse, Streaming ו־Event-driven."},
+        {icon: Icon.Shield, title:"אמינות, פרטיות וממשל נתונים", text:"להכיר עקרונות Data Governance: איכות, קו-מקור, הרשאות, רגולציות (כמו GDPR/תקנים) וניהול סיכונים."},
+        {icon: Icon.Cloud, title:"דאטה בענן", text:"להבין Cloud-Native Data: שירותים מנוהלים, סקיילינג, עלויות, אבטחה ו־FinOps בסיסי."},
+      ]), []);
+
+      const trends = useMemo(() => ([
+        {
+          icon: Icon.Spark,
+          title:"GenAI + מערכות מידע",
+          text:"חיבור מודלים (LLMs) לשכבות נתונים דרך RAG, Agents, וכלים ארגוניים — תוך הקפדה על אבטחה והסבריות.",
+          tag:"AI"
+        },
+        {
+          icon: Icon.Data,
+          title:"Lakehouse, Data Mesh ו־Data Fabric",
+          text:"התכנסות בין Data Lake ל־Warehouse, ביזור בעלות על דומיינים (Mesh), ואוטומציה/אינטגרציה חכמה (Fabric).",
+          tag:"Architecture"
+        },
+        {
+          icon: Icon.Bolt,
+          title:"Realtime Analytics + Streaming",
+          text:"מעבר מ־Batch ל־Streaming: אירועים בזמן אמת, CDC, לוגים, תהליכי ETL/ELT מודרניים ומדדי SLA.",
+          tag:"Realtime"
+        },
+        {
+          icon: Icon.Shield,
+          title:"Privacy-by-Design + Governance מודרני",
+          text:"מדיניות גישה (RBAC/ABAC), קטלוג נתונים, Lineage, בדיקות איכות, Data Contracts וניהול תאימות.",
+          tag:"Governance"
+        },
+        {
+          icon: Icon.Cloud,
+          title:"Cloud + FinOps",
+          text:"אופטימיזציית עלויות נתונים בענן: Storage tiers, Compute separation, קאשינג, תכנון שאילתות ו־Cost Visibility.",
+          tag:"Cloud"
+        },
+        {
+          icon: Icon.Book,
+          title:"Vector Databases + חיפוש סמנטי",
+          text:"אינדוקס אמבדינגים, חיפוש היברידי, קירוב שכנים (ANN) ושילוב עם מערכות BI/CRM/ERP לתובנות חדשות.",
+          tag:"Search"
+        },
+      ]), []);
+
+      const syllabus = useMemo(() => ([
+        {
+          week:"שבוע 1",
+          label:"מפת המושגים",
+          bullets:[
+            "מהי מערכת מידע? תהליכים, אנשים, טכנולוגיה ונתונים",
+            "זרימת נתונים בארגון: מקור → טרנספורמציה → צריכה",
+            "מקרי שימוש: תפעול, ניהול, אנליטיקה, בינה עסקית"
+          ]
+        },
+        {
+          week:"שבוע 2",
+          label:"מודלים בסיסיים",
+          bullets:[
+            "מודל ישויות-קשרים (ERD) וחשיבה נורמלית (Normalization)",
+            "מפתח ראשי/זר, תלות פונקציונלית, שלמות נתונים",
+            "הקדמה ל־SQL: SELECT, WHERE, JOIN ברמת אינטואיציה"
+          ]
+        },
+        {
+          week:"שבוע 3",
+          label:"OLTP מול OLAP",
+          bullets:[
+            "מערכות תפעוליות (OLTP) מול מחסן נתונים (OLAP)",
+            "מודל כוכב/פתית שלג, עובדות וממדים",
+            "מדדים (Measures), סגמנטציה ותכנון דוחות"
+          ]
+        },
+        {
+          week:"שבוע 4",
+          label:"ETL/ELT + איכות נתונים",
+          bullets:[
+            "Pipeline של נתונים: Extract/Transform/Load מול ELT",
+            "בדיקות איכות: שלמות, עקביות, דיוק, זמינות, Freshness",
+            "Lineage ו־Observability (ניטור תקלות דאטה)"
+          ]
+        },
+        {
+          week:"שבוע 5",
+          label:"Data Governance",
+          bullets:[
+            "קטלוג נתונים, מדיניות הרשאות, ניהול סיכונים",
+            "RBAC/ABAC, Data Masking, עקרונות פרטיות",
+            "Data Contracts ותקשורת בין צוותים"
+          ]
+        },
+        {
+          week:"שבוע 6",
+          label:"ענן וארכיטקטורות מודרניות",
+          bullets:[
+            "Cloud Data: Storage/Compute Separation",
+            "Lakehouse / Data Mesh / Data Fabric — יתרונות וחסרונות",
+            "היבטי ביצועים ועלויות (FinOps בסיסי)"
+          ]
+        },
+        {
+          week:"שבוע 7",
+          label:"Realtime + אירועים",
+          bullets:[
+            "Streaming, CDC, Event-driven Architecture",
+            "Latency, Throughput, SLA/SLO והשלכות עסקיות",
+            "שימושים: ניטור, Fraud, חוויית משתמש בזמן אמת"
+          ]
+        },
+        {
+          week:"שבוע 8",
+          label:"AI על נתונים",
+          bullets:[
+            "RAG, Vector DB, חיפוש סמנטי, Agents בארגון",
+            "סיכונים: הזיות, הרשאות, דליפת מידע, Bias",
+            "עקרונות Responsible AI והערכת איכות"
+          ]
+        },
+      ]), []);
+
+      const assignments = useMemo(() => ([
+        {
+          icon: Icon.Data,
+          title:"תרגיל 1 — מודל נתונים (ERD)",
+          text:"לבנות ERD למערכת קטנה (לדוגמה: ספרייה / קליניקה / חנות אונליין), כולל ישויות, קשרים ואילוצים."
+        },
+        {
+          icon: Icon.Spark,
+          title:"תרגיל 2 — SQL בסיסי",
+          text:"כתיבת שאילתות SELECT + JOIN + GROUP BY על סט נתונים נתון, כולל ניתוח תוצאות והנחות."
+        },
+        {
+          icon: Icon.Cloud,
+          title:"תרגיל 3 — Pipeline (ETL/ELT) ברמת תכנון",
+          text:"לתאר Pipeline: מקור → ניקוי → טרנספורמציה → יעד, כולל בדיקות איכות (DQ) וניטור (Observability)."
+        },
+        {
+          icon: Icon.Shield,
+          title:"תרגיל 4 — Governance ופרטיות",
+          text:"הצעת מדיניות הרשאות/מסכות, קטלוג נתונים, ותרחיש רגולציה. דגש: Least Privilege ו־Auditability."
+        },
+        {
+          icon: Icon.Bolt,
+          title:"מיני-פרויקט — מערכת מידע מונחית נתונים",
+          text:"בחירת דומיין, הגדרת מטרות, ארכיטקטורה מומלצת (OLTP/OLAP/Streaming), ומסמך החלטות (Trade-offs)."
+        },
+      ]), []);
+
+      const resourcesByTab = useMemo(() => ({
+        concepts: [
+          {title:"מושגי יסוד", snippet:"OLTP/OLAP · ERD · Normalization · ETL/ELT · Data Warehouse/Lake/Lakehouse", section:"resources", sectionLabel:"משאבים"},
+          {title:"Data Governance", snippet:"איכות נתונים · Lineage · Catalog · RBAC/ABAC · Data Contracts · Audit", section:"resources", sectionLabel:"משאבים"},
+          {title:"Streaming ו־Realtime", snippet:"Events · CDC · Latency · SLA/SLO · Observability", section:"resources", sectionLabel:"משאבים"},
+        ],
+        cheat: [
+          {title:"Cheat Sheet — SQL", snippet:"SELECT, JOIN, GROUP BY, HAVING, WINDOW (היכרות)", section:"assignments", sectionLabel:"תרגילים"},
+          {title:"Cheat Sheet — מודלים", snippet:"ERD, מפתחות, קשרים, נורמליזציה, אילוצים", section:"syllabus", sectionLabel:"סילבוס"},
+          {title:"Cheat Sheet — Governance", snippet:"קטלוג, Lineage, הרשאות, DQ, מסכות נתונים", section:"trends", sectionLabel:"מגמות"},
+        ],
+        readings: [
+          {title:"קריאה: Lakehouse / Mesh / Fabric", snippet:"מתי לבחור מה, ואיך להסביר Trade-offs בצורה עסקית", section:"trends", sectionLabel:"מגמות"},
+          {title:"קריאה: Responsible AI", snippet:"סיכונים, בקרה, פרטיות, והערכת איכות במערכות AI", section:"trends", sectionLabel:"מגמות"},
+          {title:"קריאה: FinOps לדאטה", snippet:"איך לחשוב על עלויות ואופטימיזציה בענן", section:"overview", sectionLabel:"סקירה"},
+        ],
+      }), []);
+
+      const searchIndex = useMemo(() => ([
+        {id:"s1", title:"מגמות: Lakehouse / Data Mesh / Data Fabric", snippet:"ארכיטקטורות נתונים מודרניות והבדלים פרקטיים", section:"trends", sectionLabel:"מגמות"},
+        {id:"s2", title:"ETL/ELT, איכות נתונים ו־Observability", snippet:"Pipeline, בדיקות DQ, ניטור ושחזור תקלות", section:"syllabus", sectionLabel:"סילבוס"},
+        {id:"s3", title:"Vector DB + חיפוש סמנטי", snippet:"Embedding, RAG וחיפוש היברידי", section:"trends", sectionLabel:"מגמות"},
+        {id:"s4", title:"Governance, Privacy-by-Design והרשאות", snippet:"RBAC/ABAC, קטלוג, Lineage ו־Data Contracts", section:"syllabus", sectionLabel:"סילבוס"},
+        {id:"s5", title:"Realtime Analytics + Streaming", snippet:"CDC, אירועים בזמן אמת ומדדי SLA/SLO", section:"trends", sectionLabel:"מגמות"},
+        {id:"s6", title:"תרגילים: ERD / SQL / Pipeline / Governance", snippet:"סט משימות מומלץ להגשה ולתרגול", section:"assignments", sectionLabel:"תרגילים"},
+        {id:"s7", title:"FAQ", snippet:"הבהרות על דרישות, עבודה בקבוצה ושיטות למידה", section:"faq", sectionLabel:"שאלות נפוצות"},
+        {id:"s8", title:"משאבים", snippet:"מפת מושגים, Cheat Sheets והמלצות לקריאה", section:"resources", sectionLabel:"משאבים"},
+      ]), []);
+
+      const results = useMemo(() => {
+        const term = q.trim().toLowerCase();
+        if(!term) return [];
+        const score = (s) => {
+          const hay = (s.title + " " + s.snippet).toLowerCase();
+          if(hay.includes(term)) return 2;
+          // basic multi-word scoring
+          const parts = term.split(/\s+/).filter(Boolean);
+          let hits = 0;
+          for(const p of parts) if(hay.includes(p)) hits++;
+          return hits ? 1 : 0;
+        };
+        return searchIndex
+          .map(s => ({...s, _score: score(s)}))
+          .filter(s => s._score > 0)
+          .sort((a,b) => b._score - a._score);
+      }, [q, searchIndex]);
+
+      const onPick = (r) => {
+        setSearchOpen(false);
+        setQ("");
+        setActive(r.section);
+        scrollToId(r.section);
+        toast("ניווט בוצע", `קפצנו לחלק: ${r.sectionLabel}`);
+      };
+
+      // Update active from clicks within page
+      const headerActions = (
+        <div style={{display:"flex", gap:"10px", flexWrap:"wrap", marginTop:"16px"}}>
+          <button className="btn primary" onClick={() => { scrollToId("syllabus"); toast("התחלה", "מעולה — ניגשים לסילבוס ולתכנית השבועית."); }}>
+            <Icon.Book/> התחילי/ה כאן
+          </button>
+          <button className="btn" onClick={() => { scrollToId("trends"); toast("מגמות עדכניות", "קפצנו לחלק המגמות (AI, ענן, ממשל נתונים ועוד)."); }}>
+            <Icon.Spark/> מגמות עדכניות
+          </button>
+          <button className="btn" onClick={() => { setSearchOpen(true); }}>
+            <Icon.Search/> חיפוש מהיר
+          </button>
+        </div>
+      );
+
+      return (
+        <>
+          <Nav active={active} setActive={setActive} theme={theme} toggleTheme={toggleTheme} />
+
+          <div className="container">
+            {/* HOME / HERO */}
+            <section id="home" className="hero" aria-label="פתיח הקורס">
+              <div className="heroInner">
+                <div>
+                  <h2 className="headline">מבוא למערכות מידע וניהול נתונים</h2>
+                  <p className="lead">
+                    אתר קורס ממוקד, מקצועי וידידותי — שמחבר בין יסודות מערכות מידע לבין העולם העדכני של נתונים:
+                    ארכיטקטורות מודרניות, ענן, Governance, אנליטיקה בזמן אמת ו־GenAI.
+                    המטרה: להפוך ידע תיאורטי לכלים פרקטיים לקבלת החלטות והובלת פרויקטים מבוססי דאטה.
+                  </p>
+
+                  <div className="heroBadges" aria-label="תגיות מרכזיות">
+                    <span className="badge"><span className="dot"></span>Data · IS · BI · Governance</span>
+                    <span className="badge"><span className="dot" style={{background:"linear-gradient(135deg,var(--a3),var(--a2))"}}></span>Cloud & Lakehouse</span>
+                    <span className="badge"><span className="dot" style={{background:"linear-gradient(135deg,var(--a4),var(--a1))"}}></span>Realtime & Streaming</span>
+                    <span className="badge"><span className="dot" style={{background:"linear-gradient(135deg,var(--a5),var(--a2))"}}></span>GenAI / RAG</span>
+                  </div>
+
+                  {headerActions}
+                </div>
+
+                <div className="heroPanel" aria-label="כרטיס סיכום">
+                  <div className="panelContent">
+                    <p className="miniTitle">תמונת מצב — מה תקבלי/תקבל?</p>
+                    <div className="statGrid">
+                      {courseMeta.map((s, idx) => (
+                        <div className="stat" key={idx}>
+                          <div className="k">{s.k}</div>
+                          <div className="v">{s.v}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="progressWrap" aria-label="התקדמות מומלצת">
+                      <div className="progressLabel">
+                        <span>מסלול לימוד מומלץ</span>
+                        <span>78%</span>
+                      </div>
+                      <div className="bar" aria-hidden="true"><div></div></div>
+                      <div className="muted" style={{marginTop:"10px", fontSize:"12.3px", lineHeight:"1.65", fontWeight:700}}>
+                        טיפ: קרא/י קודם "סקירה" ואז "מגמות" כדי להבין למה היסודות חשובים בעולם האמיתי.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* OVERVIEW */}
+            <section id="overview" className="grid" aria-label="סקירת הקורס">
+              <div className="card">
+                <SectionTitle
+                  title="סקירה: מה לומדים בקורס הזה?"
+                  desc="חיבור בין מערכות מידע (IS) לבין ניהול נתונים (Data Management) — מהמודל ועד היישום בארגון."
+                  rightTag="יסודות + עדכניות"
+                />
+                <div className="cardBody">
+                  <ul className="list">
+                    {outcomes.map((o, i) => (
+                      <ListItem key={i} icon={o.icon} title={o.title} text={o.text} />
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="card">
+                <SectionTitle
+                  title="איך האתר בנוי?"
+                  desc="כל חלק קצר, ממוקד ומעוצב כך שאפשר ללמוד ממנו מהר — ולהעמיק לפי צורך."
+                  rightTag="למידה חכמה"
+                />
+                <div className="cardBody">
+                  <ul className="list">
+                    <ListItem
+                      icon={Icon.Book}
+                      title="סילבוס שבועי ברור"
+                      text="תכנית שבועית עם נושאים, נקודות מפתח ומה שחשוב לדעת לקראת תרגילים/בחינה."
+                    />
+                    <ListItem
+                      icon={Icon.Spark}
+                      title="מגמות עדכניות — עם הקשר"
+                      text="לא רק 'מה חדש' אלא גם איך זה מתחבר לעקרונות ולדוגמאות ארגוניות."
+                    />
+                    <ListItem
+                      icon={Icon.Search}
+                      title="חיפוש מהיר (Ctrl+K)"
+                      text="מציאת נושא תוך שניות וקפיצה למקום המתאים באתר."
+                    />
+                    <ListItem
+                      icon={Icon.Shield}
+                      title="מיקוד באיכות, אבטחה ופרטיות"
+                      text="מושגים שחייבים בכל תפקיד: אנליסט/ית, מנהל/ת מוצר, דאטה, IT או ניהול."
+                    />
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            {/* TRENDS */}
+            <section id="trends" className="grid" aria-label="מגמות עדכניות בתחום">
+              <div className="card" style={{gridColumn:"1 / -1"}}>
+                <SectionTitle
+                  title="מגמות עדכניות במערכות מידע וניהול נתונים"
+                  desc="כאן את/ה מבין/ה את הכיוון של התעשייה — ומה שווה לדעת כבר עכשיו כדי להישאר רלוונטי/ת."
+                  rightTag="2026-ready"
+                />
+                <div className="cardBody">
+                  <div className="grid" style={{marginTop:0}}>
+                    {trends.map((t, i) => (
+                      <div className="item" key={i} style={{alignItems:"stretch"}}>
+                        <div className="ico" aria-hidden="true"><t.icon/></div>
+                        <div style={{flex:1}}>
+                          <div style={{display:"flex", justifyContent:"space-between", gap:"10px", flexWrap:"wrap"}}>
+                            <p className="itemTitle" style={{margin:0}}>{t.title}</p>
+                            <span className="pill"><span className="pDot"></span>{t.tag}</span>
+                          </div>
+                          <p className="itemText">{t.text}</p>
+                          <div className="muted" style={{fontSize:"12.2px", fontWeight:800, marginTop:"6px"}}>
+                            מה לזכור: <span style={{color:"var(--text)"}}>הערך העסקי תמיד קודם</span> — טכנולוגיה היא אמצעי, לא מטרה.
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div style={{marginTop:"14px", display:"flex", gap:"10px", flexWrap:"wrap"}}>
+                    <button className="btn" onClick={() => toast("בונוס", "רוצה להפוך את האתר לעמודי משנה? אפשר לפצל לכל נושא, להוסיף דוגמאות ותרגול אינטראקטיבי.")}>
+                      <Icon.Spark/> רעיונות להעמקה
+                    </button>
+                    <button className="btn" onClick={() => { scrollToId("resources"); toast("משאבים", "קפצנו למשאבים: Cheat Sheets והמלצות קריאה."); }}>
+                      <Icon.Book/> למשאבים
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* SYLLABUS */}
+            <section id="syllabus" className="grid" aria-label="סילבוס">
+              <div className="card" style={{gridColumn:"1 / -1"}}>
+                <SectionTitle
+                  title="סילבוס שבועי (דוגמה מקצועית)"
+                  desc="תכנית לימודים שמכסה יסודות + הנושאים שתפגשו בשטח: ענן, Governance, Streaming ו־AI."
+                  rightTag="8 שבועות"
+                />
+                <div className="cardBody">
+                  <div className="timeline">
+                    {syllabus.map((w, i) => (
+                      <div className="week" key={i}>
+                        <div className="weekTop">
+                          <div className="w">{w.week} — {w.label}</div>
+                          <div className="pill"><span className="pDot"></span>יעד: הבנה + יישום</div>
+                        </div>
+                        <ul>
+                          {w.bullets.map((b, j) => <li key={j}>{b}</li>)}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div style={{marginTop:"14px"}} className="muted">
+                    <strong style={{color:"var(--text)"}}>המלצה ללמידה:</strong> בסוף כל שבוע — לסכם 5 מושגים, 2 Trade-offs, ודוגמה ארגונית אחת.
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* ASSIGNMENTS + RESOURCES */}
+            <section id="assignments" className="grid" aria-label="תרגילים ומיני פרויקט">
+              <div className="card">
+                <SectionTitle
+                  title="תרגילים ומיני־פרויקט"
+                  desc="סט תרגילים שמחבר תיאוריה לפרקטיקה: מודל נתונים, SQL, תכנון Pipeline וממשל נתונים."
+                  rightTag="Hands-on"
+                />
+                <div className="cardBody">
+                  <ul className="list">
+                    {assignments.map((a, i) => (
+                      <ListItem key={i} icon={a.icon} title={a.title} text={a.text} />
+                    ))}
+                  </ul>
+                  <div style={{marginTop:"12px", display:"flex", gap:"10px", flexWrap:"wrap"}}>
+                    <button className="btn" onClick={() => toast("טיפ להגשה", "בכל תרגיל: תארי/תארי הנחות, הגדרי/הגדר KPIs, וציין/צייני סיכונים (פרטיות/איכות/עלויות).")}>
+                      <Icon.Spark/> איך לקבל ציון גבוה
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="card" id="resources" aria-label="משאבים">
+                <SectionTitle
+                  title="משאבים חכמים ללמידה"
+                  desc="מפת מושגים, Cheat Sheets והמלצות קריאה — כדי ללמוד מהר ולהעמיק כשצריך."
+                  rightTag="Toolkit"
+                />
+                <div className="cardBody">
+                  <Tabs
+                    tabs={[
+                      {value:"concepts", label:"מפת מושגים"},
+                      {value:"cheat", label:"Cheat Sheets"},
+                      {value:"readings", label:"המלצות קריאה"},
+                    ]}
+                    value={tab}
+                    onChange={setTab}
+                  />
+
+                  <div style={{marginTop:"12px"}} className="list">
+                    {resourcesByTab[tab].map((r, i) => (
+                      <div className="item" key={i} style={{justifyContent:"space-between", alignItems:"center"}}>
+                        <div style={{display:"flex", gap:"10px", alignItems:"flex-start"}}>
+                          <div className="ico" aria-hidden="true"><Icon.Book/></div>
+                          <div>
+                            <p className="itemTitle" style={{margin:0}}>{r.title}</p>
+                            <p className="itemText" style={{margin:"6px 0 0"}}>{r.snippet}</p>
+                          </div>
+                        </div>
+                        <button className="btn" onClick={() => { scrollToId(r.section); toast("נפתח משאב", `קפצנו לחלק: ${r.sectionLabel}`); }}>
+                          מעבר
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div style={{marginTop:"12px"}} className="muted">
+                    <strong style={{color:"var(--text)"}}>בונוס:</strong> אפשר להוסיף כאן קישורים אמיתיים (PDF/Drive), קבצי נתונים לתרגול, ודוגמאות שאילתות.
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* FAQ */}
+            <section id="faq" className="grid" aria-label="שאלות נפוצות">
+              <div className="card" style={{gridColumn:"1 / -1"}}>
+                <SectionTitle
+                  title="שאלות נפוצות (FAQ)"
+                  desc="תשובות קצרות וברורות למה שסטודנטים שואלים תמיד."
+                  rightTag="No stress"
+                />
+                <div className="cardBody">
+                  <Accordion
+                    items={[
+                      {
+                        id:"f1",
+                        q:"מה ההבדל בין מערכת מידע לבין מערכת נתונים (Data Platform)?",
+                        a:"מערכת מידע היא המטרייה העסקית-ארגונית: תהליכים, משתמשים, חוקים וטכנולוגיה שמייצרים ערך. Data Platform היא שכבת התשתית שמנהלת את הנתונים (איסוף/עיבוד/אחסון/גישה). בפועל: מערכת מידע “צורכת” את הפלטפורמה כדי לקבל החלטות."
+                      },
+                      {
+                        id:"f2",
+                        q:"מתי משתמשים ב־OLTP ומתי ב־OLAP?",
+                        a:"OLTP מתאים לעסקאות תפעוליות (הזמנה, תשלום, עדכון מלאי) — הרבה כתיבות, עקביות גבוהה. OLAP מתאים לניתוח (דוחות, מגמות, KPI) — הרבה קריאות, סכימות אנליטיות, אגרגציות."
+                      },
+                      {
+                        id:"f3",
+                        q:"מה זה Data Governance ולמה זה חשוב?",
+                        a:"זה סט עקרונות וכלים שמבטיחים שהנתונים אמינים, מאובטחים ושימושיים: קטלוג, Lineage, הרשאות, איכות נתונים, מדיניות פרטיות ותאימות. בלי Governance, ארגון משלם על טעויות, דוחות סותרים וסיכוני רגולציה."
+                      },
+                      {
+                        id:"f4",
+                        q:"ETL או ELT — מה עדיף?",
+                        a:"אין “עדיף” מוחלט. ETL מתאים כשצריך טרנספורמציה לפני טעינה (למשל מגבלות יעד). ELT נפוץ בענן כששכבת היעד חזקה (Warehouse/Lakehouse) ואז הטרנספורמציה מתבצעת שם — יותר גמישות ומהירות."
+                      },
+                      {
+                        id:"f5",
+                        q:"איך GenAI משנה את עולם הנתונים?",
+                        a:"הוא מוסיף שכבת אינטראקציה והפקת ידע: שאלות בשפה טבעית, סיכומים, חיפוש סמנטי, Agents שמבצעים פעולות. אבל הוא גם מוסיף סיכונים: הרשאות, דליפת מידע, שגיאות/הזיות — ולכן Governance ו־Responsible AI הופכים קריטיים."
+                      },
+                    ]}
+                  />
+                </div>
+              </div>
+            </section>
+
+            {/* CONTACT */}
+            <section id="contact" className="grid" aria-label="יצירת קשר">
+              <div className="card" style={{gridColumn:"1 / -1"}}>
+                <SectionTitle
+                  title="יצירת קשר / משוב"
+                  desc="רוצה להוסיף פרקים, משימות, דוגמאות קוד או סט נתונים לתרגול? השאירי/השאר הודעה (דמו בלבד)."
+                  rightTag="Feedback"
+                />
+                <div className="cardBody">
+                  <form
+                    onSubmit={(e)=>{
+                      e.preventDefault();
+                      const fd = new FormData(e.currentTarget);
+                      const name = (fd.get("name")||"").toString().trim() || "סטודנט/ית";
+                      toast("תודה!", `${name} — ההודעה נשלחה (דמו). אפשר לחבר את הטופס לשרת/אימייל בקלות.`);
+                      e.currentTarget.reset();
+                    }}
+                    style={{display:"grid", gap:"10px"}}
+                  >
+                    <div style={{display:"grid", gridTemplateColumns:"1fr 1fr", gap:"10px"}}>
+                      <div>
+                        <label className="srOnly" htmlFor="name">שם</label>
+                        <input
+                          id="name"
+                          name="name"
+                          placeholder="שם"
+                          required
+                          style={{
+                            width:"100%",
+                            padding:"12px 14px",
+                            borderRadius:"16px",
+                            border:"1px solid var(--line)",
+                            background:"rgba(255,255,255,.06)",
+                            color:"var(--text)",
+                            outline:"none",
+                            fontWeight:800
+                          }}
+                        />
+                      </div>
+                      <div>
+                        <label className="srOnly" htmlFor="email">אימייל</label>
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          placeholder="אימייל"
+                          required
+                          style={{
+                            width:"100%",
+                            padding:"12px 14px",
+                            borderRadius:"16px",
+                            border:"1px solid var(--line)",
+                            background:"rgba(255,255,255,.06)",
+                            color:"var(--text)",
+                            outline:"none",
+                            fontWeight:800
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="srOnly" htmlFor="topic">נושא</label>
+                      <select
+                        id="topic"
+                        name="topic"
+                        defaultValue="content"
+                        style={{
+                          width:"100%",
+                          padding:"12px 14px",
+                          borderRadius:"16px",
+                          border:"1px solid var(--line)",
+                          background:"rgba(255,255,255,.06)",
+                          color:"var(--text)",
+                          outline:"none",
+                          fontWeight:800
+                        }}
+                      >
+                        <option value="content">הוספת תוכן/פרקים</option>
+                        <option value="assignments">תרגילים ומיני־פרויקט</option>
+                        <option value="design">עיצוב וחוויית משתמש</option>
+                        <option value="tech">חיבור טכני (API/DB/דומיין)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="srOnly" htmlFor="msg">הודעה</label>
+                      <textarea
+                        id="msg"
+                        name="msg"
+                        rows="5"
+                        placeholder="כתבי/כתוב כאן… (דמו)"
+                        required
+                        style={{
+                          width:"100%",
+                          padding:"12px 14px",
+                          borderRadius:"16px",
+                          border:"1px solid var(--line)",
+                          background:"rgba(255,255,255,.06)",
+                          color:"var(--text)",
+                          outline:"none",
+                          fontWeight:700,
+                          resize:"vertical"
+                        }}
+                      ></textarea>
+                    </div>
+
+                    <div style={{display:"flex", gap:"10px", flexWrap:"wrap", alignItems:"center"}}>
+                      <button className="btn primary" type="submit">
+                        <Icon.Mail/> שליחה
+                      </button>
+                      <button className="btn" type="button" onClick={() => { setSearchOpen(true); }}>
+                        <Icon.Search/> חיפוש מהיר
+                      </button>
+                      <span className="muted" style={{fontSize:"12.5px", fontWeight:800}}>
+                        * הטופס הוא דמו בצד לקוח. להטמעה אמיתית: חבר/י ל־API/Email service.
+                      </span>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>
+
+            {/* Footer */}
+            <footer className="footer" aria-label="תחתית האתר">
+              <div className="small">
+                <strong style={{color:"var(--text)"}}>מבוא למערכות מידע וניהול נתונים</strong><br/>
+                אתר קורס לדוגמה — React + CSS + JS — עיצוב RTL, נגישות בסיסית, חיפוש מהיר וקומפוננטות אינטראקטיביות.
+              </div>
+              <div className="linkRow">
+                <a className="link" href="#home" onClick={(e)=>{e.preventDefault(); scrollToId("home");}}>למעלה</a>
+                <a className="link" href="#trends" onClick={(e)=>{e.preventDefault(); scrollToId("trends");}}>מגמות</a>
+                <a className="link" href="#syllabus" onClick={(e)=>{e.preventDefault(); scrollToId("syllabus");}}>סילבוס</a>
+                <a className="link" href="#assignments" onClick={(e)=>{e.preventDefault(); scrollToId("assignments");}}>תרגילים</a>
+                <button className="link" style={{cursor:"pointer"}} onClick={toggleTheme}>
+                  {theme==="dark" ? "מצב בהיר" : "מצב כהה"}
+                </button>
+              </div>
+            </footer>
+          </div>
+
+          {/* Quick Search Modal */}
+          <QuickSearchModal
+            open={searchOpen}
+            onClose={()=>{ setSearchOpen(false); setQ(""); }}
+            query={q}
+            setQuery={setQ}
+            results={results}
+            onPick={onPick}
+          />
+        </>
+      );
+    }
+
+    // Render
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
+```
